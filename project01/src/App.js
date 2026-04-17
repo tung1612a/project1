@@ -1,34 +1,24 @@
-import React, { useState } from "react";
-import Header from "./components/Header";
-import Sidebar from "./components/Sidebar";
-import DashboardContent from "./components/DashboardContent";
-import "./components/Dashboard.css";
+import logo from './logo.svg';
+import './App.css';
 
 function App() {
-  const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [activeTab, setActiveTab] = useState("overview");
-
-  const toggleSidebar = () => {
-    setSidebarOpen(!sidebarOpen);
-  };
-
-  const handleTabChange = (tabId) => {
-    setActiveTab(tabId);
-    if (window.innerWidth <= 1024) {
-      setSidebarOpen(false);
-    }
-  };
-
   return (
-    <div className="dashboard-container">
-      <Sidebar isOpen={sidebarOpen} activeTab={activeTab} onTabChange={handleTabChange} />
-      {sidebarOpen && (
-        <button className="dashboard-overlay" onClick={() => setSidebarOpen(false)} aria-label="Dong sidebar" />
-      )}
-      <div className="dashboard-wrapper">
-        <Header onToggleSidebar={toggleSidebar} />
-        <DashboardContent activeTab={activeTab} />
-      </div>
+    <div className="App">
+      <header className="App-header">
+        <img src={logo} className="App-logo" alt="logo" />
+        <p>
+          
+          Edit <code>src/App.js</code> and save to reload.  
+        </p>
+        <a
+          className="App-link"
+          href="https://reactjs.org"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Learn React
+        </a>
+      </header>
     </div>
   );
 }
